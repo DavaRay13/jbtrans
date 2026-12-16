@@ -20,7 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
 // 1. INVOICE_IMAGE -> tampil pertama kali sebelum di-hover
 // 2. KWITANSI_IMAGE -> tampil saat kartu di-hover (atau di-tap di mobile)
 const INVOICE_IMAGE = '/images/invoice-resmi.png';
-const KWITANSI_IMAGE = '/images/kwitansi-resmi.jpg';
+const KWITANSI_IMAGE = '/images/kwitansi-resmi.jpeg';
 
 const INVOICE_HIGHLIGHTS = [
   {
@@ -168,8 +168,12 @@ export default function InvoiceSection() {
         <div className="mt-8 grid grid-flow-dense grid-cols-1 items-center gap-8 sm:mt-10 lg:mt-12 lg:grid-cols-12 lg:gap-12">
           {/* Document Showcase: First visually on mobile for immediate proof */}
           <div className="invoice-showcase order-1 lg:order-2 lg:col-span-5">
-            <div className="group mx-auto flex w-full max-w-[340px] flex-col items-center sm:max-w-[400px] lg:max-w-none">
-              <div className="mb-3 flex w-full max-w-[400px] items-center justify-between gap-2">
+            <div
+              className={`group mx-auto flex w-full flex-col items-center transition-all duration-300 lg:max-w-none ${
+                isKwitansiActive ? 'max-w-full sm:max-w-[540px]' : 'max-w-[340px] sm:max-w-[400px]'
+              }`}
+            >
+              <div className="mb-3 flex w-full items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1 rounded-full border border-[#D59E43]/30 bg-[#082B2A] p-1 text-[11px] font-semibold sm:text-xs">
                   <span
                     className={`rounded-full px-3 py-1 transition-colors ${
@@ -193,12 +197,15 @@ export default function InvoiceSection() {
 
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#D59E43]">
                   <Sparkles size={13} />
-                  <span className="sm:hidden">Ketuk kartu</span>
-                  <span className="hidden sm:inline">Hover / Ketuk</span>
+                  <span>Pratinjau Otomatis</span>
                 </span>
               </div>
 
-              <div className="w-full max-w-[400px] transition-transform duration-500 ease-out group-hover:-translate-y-1">
+              <div
+                className={`w-full transition-all duration-500 ease-out group-hover:-translate-y-1 ${
+                  isKwitansiActive ? 'max-w-full sm:max-w-[540px]' : 'max-w-[400px]'
+                }`}
+              >
                 <PixelTransition
                   firstContent={
                     INVOICE_IMAGE ? (
@@ -233,27 +240,23 @@ export default function InvoiceSection() {
                     )
                   }
                   pixelColor="#D59E43"
-                  mosaic={0.35}
                   gridSize={10}
-                  pixelShape="rounded"
-                  gap={2}
-                  pattern="ripple"
-                  pixelAnimation="pop"
-                  randomness={0.35}
-                  animationStepDuration={0.35}
-                  trigger="hover"
-                  once={false}
+                  holdDuration={3.2}
+                  transitionDuration={0.55}
                   onActiveChange={setIsKwitansiActive}
-                  aspectRatio="115%"
+                  aspectRatio={isKwitansiActive ? '72%' : '115%'}
                   className="w-full border border-[#D59E43]/40 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.65)]"
-                  style={{ width: '100%', maxWidth: 400 }}
+                  style={{
+                    width: '100%',
+                    maxWidth: isKwitansiActive ? 540 : 400,
+                    transition: 'max-width 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
                 />
               </div>
 
               <p className="mt-3 text-center text-xs text-[#CBD5E1]/85">
-                <span className="sm:hidden">Ketuk kartu di atas untuk melihat</span>
-                <span className="hidden sm:inline">Arahkan kursor pada kartu di atas untuk melihat</span>{' '}
-                <strong className="text-[#D59E43]">Invoice ↔ Kwitansi</strong>.
+                Menampilkan contoh resmi{' '}
+                <strong className="text-[#D59E43]">Invoice ↔ Kwitansi</strong> secara bergantian.
               </p>
             </div>
           </div>

@@ -48,12 +48,13 @@ const aspectOf = (item, measured) => {
 
 const needsMeasure = item => !((item.height ?? 0) > 0);
 
-const gridOf = (width, columns, columnWidth, gap) => {
+const gridOf = (width, columns, columnWidth, gap, minColumns = 1) => {
   const fixed = Number(columns);
+  const minCols = Math.max(1, Math.round(minColumns || 1));
   const count =
     columns !== 'auto' && fixed > 0
       ? Math.max(1, Math.round(fixed))
-      : Math.max(1, Math.floor((width + gap) / (Math.max(40, columnWidth) + gap)));
+      : Math.max(minCols, Math.floor((width + gap) / (Math.max(40, columnWidth) + gap)));
   return { count, size: Math.max(1, (width - gap * (count - 1)) / count) };
 };
 
@@ -91,15 +92,15 @@ const scrollerOf = element => {
   return null;
 };
 
-const layoutOf = (list, width, columns, columnWidth, gap, measured) => {
-  const grid = gridOf(width, columns, columnWidth, gap);
+const layoutOf = (list, width, columns, columnWidth, gap, measured, minColumns = 1) => {
+  const grid = gridOf(width, columns, columnWidth, gap, minColumns);
   const heights = new Array(grid.count).fill(0);
   const tiles = list.map(item => ({ item, id: keyOf(item), ...place(heights, item, grid, gap, measured, true) }));
   return { tiles, height: Math.max(0, Math.max(...heights) - gap) };
 };
 
-const slotsFor = (others, dragged, width, columns, columnWidth, gap, measured) => {
-  const grid = gridOf(width, columns, columnWidth, gap);
+const slotsFor = (others, dragged, width, columns, columnWidth, gap, measured, minColumns = 1) => {
+  const grid = gridOf(width, columns, columnWidth, gap, minColumns);
   const heights = new Array(grid.count).fill(0);
   const slots = [];
   for (let i = 0; i <= others.length; i++) {
@@ -114,6 +115,7 @@ const Masonry = ({
   items = [],
   columns = 'auto',
   columnWidth = 240,
+  minColumns = 1,
   gap = 12,
   radius = 12,
   animateFrom = 'bottom',
@@ -187,14 +189,14 @@ const Masonry = ({
   }, [items, order]);
 
   const layout = useMemo(
-    () => (width && ready ? layoutOf(ordered, width, columns, columnWidth, settings.gap, measured) : null),
-    [ordered, width, ready, columns, columnWidth, settings.gap, measured]
+    () => (width && ready ? layoutOf(ordered, width, columns, columnWidth, settings.gap, measured, minColumns) : null),
+    [ordered, width, ready, columns, columnWidth, settings.gap, measured, minColumns]
   );
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
   const orderedRef = useRef(ordered);
   orderedRef.current = ordered;
-  const params = { width, columns, columnWidth, gap: settings.gap, measured };
+  const params = { width, columns, columnWidth, gap: settings.gap, measured, minColumns };
   const paramsRef = useRef(params);
   paramsRef.current = params;
 
@@ -648,7 +650,7 @@ const Masonry = ({
     const grid = paramsRef.current;
     if (!dragged || !grid.width) return;
     const others = list.filter(item => keyOf(item) !== drag.id);
-    const slots = slotsFor(others, dragged, grid.width, grid.columns, grid.columnWidth, grid.gap, grid.measured);
+    const slots = slotsFor(others, dragged, grid.width, grid.columns, grid.columnWidth, grid.gap, grid.measured, grid.minColumns);
     const cx = spring.x + spring.w / 2;
     const cy = spring.y + spring.h / 2;
     const current = list.indexOf(dragged);
