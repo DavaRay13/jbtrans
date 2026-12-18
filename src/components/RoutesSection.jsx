@@ -5,7 +5,7 @@ import { buildWhatsAppUrl } from '../data/travelData';
 
 const DESTINATION_ITEMS = [
   {
-    image: '', // Isi path asset foto di sini nanti, misal: '/images/destinations/soeta.jpg'
+    image: '/images/destinations/bandara-soetta.jpg',
     title: 'Bandara Soekarno-Hatta',
     subtitle: 'Drop & Jemput Terminal 1, 2, 3 • 24 Jam',
     badge: 'Bandara',
@@ -17,7 +17,7 @@ const DESTINATION_ITEMS = [
     ),
   },
   {
-    image: '', // Isi path asset foto di sini nanti
+    image: '/images/destinations/jakarta.jpg',
     title: 'Jakarta',
     subtitle: 'Pusat, Selatan, Timur, Barat & Utara',
     badge: 'Ibu Kota',
@@ -29,7 +29,7 @@ const DESTINATION_ITEMS = [
     ),
   },
   {
-    image: '', // Isi path asset foto di sini nanti
+    image: '/images/destinations/bandung.jpg',
     title: 'Bandung',
     subtitle: 'Kota Bandung, Cimahi & Sekitarnya',
     badge: 'Jawa Barat',
@@ -41,7 +41,7 @@ const DESTINATION_ITEMS = [
     ),
   },
   {
-    image: '', // Isi path asset foto di sini nanti
+    image: '/images/destinations/tangerang.jpg',
     title: 'Tangerang',
     subtitle: 'Kota Tangerang, BSD, Serpong & Tangsel',
     badge: 'Jabodetabek',
@@ -53,7 +53,7 @@ const DESTINATION_ITEMS = [
     ),
   },
   {
-    image: '', // Isi path asset foto di sini nanti
+    image: '/images/destinations/bekasi.jpg',
     title: 'Bekasi',
     subtitle: 'Bekasi Kota, Cikarang & Sekitarnya',
     badge: 'Jabodetabek',
@@ -65,15 +65,15 @@ const DESTINATION_ITEMS = [
     ),
   },
   {
-    image: '', // Isi path asset foto di sini nanti
-    title: 'Depok',
-    subtitle: 'Margonda, UI, Sawangan & Sekitarnya',
-    badge: 'Jabodetabek',
+    image: '/images/destinations/sukabumi.jpg',
+    title: 'Kota Sukabumi',
+    subtitle: 'Sukabumi Kota, Cisaat, Cibadak & Sekitarnya',
+    badge: 'Jawa Barat',
     accent: '#D59E43',
     rating: 5,
     ctaLabel: 'Pesan via WA',
     url: buildWhatsAppUrl(
-      'Halo Admin JBTRANS Travel, saya ingin pesan travel tujuan *Depok*. Mohon info jadwal & tarifnya.'
+      'Halo Admin JBTRANS Travel, saya ingin pesan travel tujuan *Kota Sukabumi*. Mohon info jadwal & tarifnya.'
     ),
   },
 ];
